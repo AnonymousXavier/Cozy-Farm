@@ -1,0 +1,54 @@
+import pygame
+from pygame.math import Vector2
+
+# DEFAULTS
+DEFAULT_SCREEN_WIDTH = 800
+DEFAULT_SCREEN_HEIGHT = 600
+DEFAULT_SCREEN_SIZE = Vector2(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT)
+
+DEFAULT_ZOOM = 2
+
+# SCREEN
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
+SCREEN_SIZE = Vector2(SCREEN_WIDTH, SCREEN_HEIGHT)
+SCREEN_CENTER = SCREEN_SIZE / 2
+
+# TILES
+TILE_WIDTH = TILE_HEIGHT = 16
+TILE_MAP_ROWS = TILE_MAP_COLS = 20
+
+FPS = 60
+ZOOM = 2
+
+class Controls:
+	UP = (pygame.K_w, pygame.K_UP)
+	DOWN = (pygame.K_DOWN, pygame.K_s)
+	LEFT = (pygame.K_LEFT, pygame.K_a)
+	RIGHT = (pygame.K_RIGHT, pygame.K_d)
+	INTERACT = (pygame.K_e)
+
+class FONT:
+	HUD = "Courier New", 16
+
+
+# RESIZING
+def maintain_aspect_ratio():
+	global SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_SIZE
+
+	factor = round(SCREEN_WIDTH / DEFAULT_SCREEN_WIDTH, 1)
+
+	SCREEN_WIDTH = factor * DEFAULT_SCREEN_WIDTH
+	SCREEN_HEIGHT = DEFAULT_SCREEN_HEIGHT * factor
+
+def update_constants():
+	global SCREEN_SIZE, SCREEN_CENTER
+	global ZOOM
+
+	SCREEN_SIZE = Vector2(SCREEN_WIDTH, SCREEN_HEIGHT)
+	SCREEN_CENTER = SCREEN_SIZE / 2
+
+	ZOOM = get_zoom()
+
+def get_zoom():
+	return (SCREEN_WIDTH / DEFAULT_SCREEN_WIDTH) * DEFAULT_ZOOM
